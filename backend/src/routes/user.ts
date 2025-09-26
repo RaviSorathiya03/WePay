@@ -1,8 +1,11 @@
 import { Router } from "express";
-import { register } from "../controllers/user";
+import { deleteUser, getUser, login, register } from "../controllers/user";
 
-const router = Router();
+const userRouter = Router();
 
-router.post("/register", register);
+userRouter.post("/register", register);
+userRouter.post("/login", login);
+userRouter.get("/:id", getUser);
+userRouter.delete("/:id", deleteUser);
 
-export default router;
+export default userRouter;
